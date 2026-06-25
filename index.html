@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BullForge Academy • Premium Trading Signals &amp; Bots</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #3b82f6;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Poppins', system_ui, sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .trading-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .trading-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .section-header {
+            font-size: 2rem;
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .gradient-btn {
+            background: linear-gradient(to right, #3b82f6, #7c3aed);
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-btn:hover {
+            background: linear-gradient(to right, #2563eb, #6d28d9);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgb(59 130 246 / 0.3);
+        }
+
+        .price-text {
+            font-size: 1.85rem;
+            line-height: 1;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        .modal {
+            animation: modalPop 0.25s ease forwards;
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .nav-active {
+            color: white;
+            font-weight: 600;
+        }
+
+        .signal-bar {
+            animation: signalPulse 2s infinite ease-in-out;
+        }
+
+        .product-logo {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white">
+    <!-- NAV -->
+    <nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center shadow-lg">
+                        <span class="text-white text-3xl font-black tracking-tighter">X</span>
+                    </div>
+                    <div>
+                        <span class="logo-font text-3xl font-extrabold tracking-tighter">XDark</span>
+                        <span class="logo-font text-3xl font-extrabold tracking-tighter bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">AI</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm">
+                    <a href="#products" class="hover:text-blue-400 transition-colors">Packages</a>
+                    <a href="#how" class="hover:text-blue-400 transition-colors">How it Works</a>
+                    <button onclick="showLoginModal()" 
+                            class="px-5 py-2 text-sm font-semibold rounded-full border border-slate-700 hover:bg-slate-800 transition-colors">
+                        Login
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-x-3">
+                    <!-- Telegram -->
+                    <a href="https://t.me/BullForgeAcademy07" target="_blank"
+                       class="hidden sm:flex items-center gap-x-2 px-4 py-2 bg-[#229ED9] hover:bg-[#1a7cb3] transition-colors text-sm font-semibold rounded-full">
+                        <i class="fab fa-telegram-plane"></i>
+                        <span>Telegram</span>
+                    </a>
+                    
+                    <!-- Mobile menu -->
+                    <button onclick="showLoginModal()" 
+                            class="md:hidden px-4 py-2 text-sm font-semibold rounded-full border border-slate-700 hover:bg-slate-800 transition-colors">
+                        Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="max-w-5xl mx-auto px-6 pt-16 pb-12 text-center">
+        <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-full bg-slate-900 border border-slate-800 mb-6">
+            <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+            <span class="text-sm font-medium text-emerald-400">Trusted by 1200+ traders worldwide</span>
+        </div>
+        
+        <h1 class="text-6xl md:text-7xl font-extrabold tracking-tighter leading-none mb-4">
+            Premium Trading<br>
+            <span class="bg-gradient-to-r from-white via-blue-200 to-white bg-clip-text text-transparent">Signals &amp; Bots</span>
+        </h1>
+        <p class="max-w-md mx-auto text-xl text-slate-400 mb-8">
+            Realtime candles with future predictions.<br>
+            Auto trading bots for MT4 &amp; MT5.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#products" 
+               class="px-8 py-4 rounded-2xl bg-white text-slate-950 font-semibold text-lg flex items-center justify-center gap-x-2 hover:bg-slate-100 transition-all active:scale-[0.985]">
+                <span>Browse Packages</span>
+                <i class="fas fa-arrow-down"></i>
+            </a>
+            <button onclick="showLoginModal()" 
+                    class="px-8 py-4 rounded-2xl border border-slate-700 hover:bg-slate-900 font-semibold text-lg flex items-center justify-center gap-x-2 transition-all">
+                <span>Login to Account</span>
+            </button>
+        </div>
+        
+        <div class="mt-8 flex justify-center gap-x-8 text-sm">
+            <div class="flex items-center gap-x-2 text-emerald-400">
+                <i class="fas fa-check-circle"></i>
+                <span class="font-medium">100% Accuracy</span>
+            </div>
+            <div class="flex items-center gap-x-2 text-emerald-400">
+                <i class="fas fa-check-circle"></i>
+                <span class="font-medium">Instant Activation</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCTS SECTION -->
+    <div id="products" class="max-w-7xl mx-auto px-6 pb-16">
+        <div class="flex items-end justify-between mb-8">
+            <div>
+                <h2 class="section-header">Choose Your Package</h2>
+                <p class="text-slate-400 mt-1">All packages include realtime signals with future candles</p>
+            </div>
+            <a href="#how" class="hidden md:block text-sm text-blue-400 hover:text-blue-300">How does it work? →</a>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+            
+            <!-- Card 1: Quotex Student Pack -->
+            <div class="trading-card bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col">
+                <div class="flex justify-center mb-5">
+                    <!-- Quotex Logo -->
+                    <div class="w-16 h-16 product-logo bg-red-600 rounded-2xl flex items-center justify-center relative overflow-hidden">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 6 L54 18 L54 46 L32 58 L10 46 L10 18 Z" fill="#b91c1c" stroke="#ef4444" stroke-width="3"/>
+                            <rect x="18" y="22" width="6" height="22" rx="1.5" fill="white"/>
+                            <rect x="27" y="15" width="6" height="36" rx="1.5" fill="white"/>
+                            <rect x="36" y="22" width="6" height="22" rx="1.5" fill="white"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="text-center flex-1">
+                    <h3 class="font-bold text-2xl tracking-tight">Quotex Student Pack</h3>
+                    <p class="text-slate-400 text-sm mt-1">Realtime Candle With 1 Future Candle</p>
+                    
+                    <div class="mt-5">
+                        <div class="inline-flex items-center gap-x-1.5 bg-emerald-900/30 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Accuracy: 100%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <div class="price-text">40$</div>
+                        <div class="text-slate-400 text-sm -mt-1">24 Hours Access</div>
+                    </div>
+                </div>
+                
+                <button onclick="showBuyModal('Quotex Student Pack', '40$ • 24 Hours')" 
+                        class="mt-7 w-full py-3.5 text-base font-semibold rounded-2xl gradient-btn text-white flex items-center justify-center gap-x-2 active:scale-[0.985]">
+                    <span>Buy Now</span>
+                </button>
+            </div>
+            
+            <!-- Card 2: Quotex xPro -->
+            <div class="trading-card bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col">
+                <div class="flex justify-center mb-5">
+                    <div class="w-16 h-16 product-logo bg-red-600 rounded-2xl flex items-center justify-center relative overflow-hidden">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 6 L54 18 L54 46 L32 58 L10 46 L10 18 Z" fill="#b91c1c" stroke="#ef4444" stroke-width="3"/>
+                            <rect x="15" y="24" width="5.5" height="20" rx="1.5" fill="white"/>
+                            <rect x="23" y="18" width="5.5" height="32" rx="1.5" fill="white"/>
+                            <rect x="31" y="14" width="5.5" height="40" rx="1.5" fill="white"/>
+                            <rect x="39" y="18" width="5.5" height="32" rx="1.5" fill="white"/>
+                            <rect x="47" y="24" width="5.5" height="20" rx="1.5" fill="white"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="text-center flex-1">
+                    <h3 class="font-bold text-2xl tracking-tight">Quotex xPro</h3>
+                    <p class="text-slate-400 text-sm mt-1">Realtime Candle With 2 Future Candle</p>
+                    
+                    <div class="mt-5">
+                        <div class="inline-flex items-center gap-x-1.5 bg-emerald-900/30 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Accuracy: 100%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <div class="price-text">99$</div>
+                        <div class="text-slate-400 text-sm -mt-1">3 Days Access</div>
+                    </div>
+                </div>
+                
+                <button onclick="showBuyModal('Quotex xPro', '99$ • 3 Days')" 
+                        class="mt-7 w-full py-3.5 text-base font-semibold rounded-2xl gradient-btn text-white flex items-center justify-center gap-x-2 active:scale-[0.985]">
+                    <span>Buy Now</span>
+                </button>
+            </div>
+            
+            <!-- Card 3: Quotex xMaster -->
+            <div class="trading-card bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col">
+                <div class="flex justify-center mb-5">
+                    <div class="w-16 h-16 product-logo bg-red-600 rounded-2xl flex items-center justify-center relative overflow-hidden">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 6 L54 18 L54 46 L32 58 L10 46 L10 18 Z" fill="#b91c1c" stroke="#ef4444" stroke-width="3"/>
+                            <rect x="13" y="26" width="5" height="16" rx="1.5" fill="white"/>
+                            <rect x="21" y="20" width="5" height="28" rx="1.5" fill="white"/>
+                            <rect x="29" y="14" width="5" height="40" rx="1.5" fill="white"/>
+                            <rect x="37" y="20" width="5" height="28" rx="1.5" fill="white"/>
+                            <rect x="45" y="26" width="5" height="16" rx="1.5" fill="white"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="text-center flex-1">
+                    <h3 class="font-bold text-2xl tracking-tight">Quotex xMaster</h3>
+                    <p class="text-slate-400 text-sm mt-1">Realtime Candle With 3 Future Candle</p>
+                    
+                    <div class="mt-5">
+                        <div class="inline-flex items-center gap-x-1.5 bg-emerald-900/30 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Accuracy: 100%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <div class="price-text">299$</div>
+                        <div class="text-slate-400 text-sm -mt-1">15 Days Access</div>
+                    </div>
+                </div>
+                
+                <button onclick="showBuyModal('Quotex xMaster', '299$ • 15 Days')" 
+                        class="mt-7 w-full py-3.5 text-base font-semibold rounded-2xl gradient-btn text-white flex items-center justify-center gap-x-2 active:scale-[0.985]">
+                    <span>Buy Now</span>
+                </button>
+            </div>
+            
+            <!-- Card 4: Exness Ex v1 -->
+            <div class="trading-card bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col">
+                <div class="flex justify-center mb-5">
+                    <div class="w-16 h-16 product-logo bg-yellow-400 rounded-full flex items-center justify-center shadow-inner">
+                        <span class="text-slate-950 font-black text-4xl tracking-tighter">ex</span>
+                    </div>
+                </div>
+                
+                <div class="text-center flex-1">
+                    <h3 class="font-bold text-2xl tracking-tight">Exness Ex v1</h3>
+                    <p class="text-slate-400 text-sm mt-1">Auto Trading Bot MT4 &amp; MT5 Pro Level</p>
+                    
+                    <div class="mt-5">
+                        <div class="inline-flex items-center gap-x-1.5 bg-emerald-900/30 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fas fa-robot"></i>
+                            <span>Accuracy: 99%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <div class="price-text">300$</div>
+                        <div class="text-slate-400 text-sm -mt-1">Lifetime Access</div>
+                    </div>
+                </div>
+                
+                <button onclick="showBuyModal('Exness Ex v1', '300$ • Lifetime')" 
+                        class="mt-7 w-full py-3.5 text-base font-semibold rounded-2xl gradient-btn text-white flex items-center justify-center gap-x-2 active:scale-[0.985]">
+                    <span>Buy Now</span>
+                </button>
+            </div>
+            
+            <!-- Card 5: PocketOption Ultra -->
+            <div class="trading-card bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col">
+                <div class="flex justify-center mb-5">
+                    <div class="w-16 h-16 product-logo flex items-center justify-center">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="28" cy="32" r="18" fill="#2563eb"/>
+                            <circle cx="38" cy="32" r="18" fill="#1e40af"/>
+                            <circle cx="33" cy="32" r="8" fill="#60a5fa"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="text-center flex-1">
+                    <h3 class="font-bold text-2xl tracking-tight">PocketOption Ultra</h3>
+                    <p class="text-slate-400 text-sm mt-1">Realtime Candle With Future Candle</p>
+                    
+                    <div class="mt-5">
+                        <div class="inline-flex items-center gap-x-1.5 bg-emerald-900/30 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Accuracy: 100%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <div class="price-text">99$</div>
+                        <div class="text-slate-400 text-sm -mt-1">7 Days Access</div>
+                    </div>
+                </div>
+                
+                <button onclick="showBuyModal('PocketOption Ultra', '99$ • 7 Days')" 
+                        class="mt-7 w-full py-3.5 text-base font-semibold rounded-2xl gradient-btn text-white flex items-center justify-center gap-x-2 active:scale-[0.985]">
+                    <span>Buy Now</span>
+                </button>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- ALREADY HAVE ACCOUNT + LOGIN -->
+    <div class="max-w-md mx-auto px-6 pb-8">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-7 text-center">
+            <h3 class="text-2xl font-bold mb-1">Already have an account?</h3>
+            <p class="text-slate-400 text-sm mb-5">Login to access your active signals &amp; bots</p>
+            
+            <button onclick="showLoginModal()" 
+                    class="w-full py-3.5 text-lg font-semibold rounded-2xl gradient-btn text-white flex items-center justify-center gap-x-2 active:scale-[0.985]">
+                <span>Login</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div id="how" class="max-w-4xl mx-auto px-6 py-12 border-t border-slate-800">
+        <h2 class="section-header text-center mb-10">How It Works</h2>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="text-center">
+                <div class="mx-auto w-12 h-12 flex items-center justify-center bg-blue-500/10 text-blue-400 rounded-2xl mb-4">
+                    <i class="fas fa-shopping-cart text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-lg">1. Choose &amp; Buy</h4>
+                <p class="text-sm text-slate-400 mt-1.5">Select any package and complete payment via Binance TRC20, Bkash or Nagad.</p>
+            </div>
+            <div class="text-center">
+                <div class="mx-auto w-12 h-12 flex items-center justify-center bg-blue-500/10 text-blue-400 rounded-2xl mb-4">
+                    <i class="fas fa-paper-plane text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-lg">2. Send Proof</h4>
+                <p class="text-sm text-slate-400 mt-1.5">After payment, send transaction screenshot to our Telegram admin for instant activation.</p>
+            </div>
+            <div class="text-center">
+                <div class="mx-auto w-12 h-12 flex items-center justify-center bg-blue-500/10 text-blue-400 rounded-2xl mb-4">
+                    <i class="fas fa-unlock text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-lg">3. Get Access</h4>
+                <p class="text-sm text-slate-400 mt-1.5">Receive your login credentials or signal access within minutes. Start trading profitably!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- OFFICIAL CHANNEL -->
+    <div class="max-w-4xl mx-auto px-6 pb-16">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center">
+            <h3 class="font-semibold text-xl mb-1">Our Official Channel</h3>
+            <p class="text-slate-400 text-sm mb-5">Get latest signals, updates &amp; direct support</p>
+            
+            <div class="flex justify-center">
+                <a href="https://t.me/BullForgeAcademy07" target="_blank"
+                   class="inline-flex items-center justify-center gap-x-3 px-8 py-3.5 bg-[#229ED9] hover:bg-[#1a7cb3] transition-all font-semibold rounded-2xl text-base active:scale-[0.985]">
+                    <i class="fab fa-telegram-plane text-xl"></i>
+                    <span>Join on Telegram</span>
+                </a>
+            </div>
+            
+            <p class="text-xs text-slate-500 mt-4">No TikTok • Only official Telegram for support &amp; updates</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800 py-8 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-6">
+            © 2026 BullForge Academy • All rights reserved. Trading involves risk. Past performance is not indicative of future results.
+        </div>
+    </footer>
+
+    <!-- BUY MODAL -->
+    <div id="buyModal" onclick="if (event.target.id === 'buyModal') hideBuyModal()" 
+         class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-slate-900 border border-slate-700 w-full max-w-md rounded-3xl overflow-hidden">
+            
+            <!-- Modal Header -->
+            <div class="px-6 pt-6 pb-4 flex items-center justify-between border-b border-slate-800">
+                <div>
+                    <h3 id="modalPackageName" class="font-bold text-2xl"></h3>
+                    <p id="modalPrice" class="text-sky-400 font-semibold"></p>
+                </div>
+                <button onclick="hideBuyModal()" class="text-slate-400 hover:text-white text-3xl leading-none w-8 h-8 flex items-center justify-center">×</button>
+            </div>
+            
+            <div class="p-6 space-y-5">
+                
+                <!-- Crypto Payment -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-9 h-9 bg-orange-500/10 text-orange-400 rounded-xl flex items-center justify-center">
+                            <i class="fab fa-bitcoin text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Crypto Payment (Recommended)</div>
+                            <div class="text-xs text-emerald-400">Fast • Low fee • Secure</div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-sm text-slate-400 mb-2">Send <span class="font-semibold text-white">USDT (TRC20)</span> to this Binance address:</div>
+                    
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div id="cryptoAddress" 
+                             class="font-mono text-sm text-white break-all select-all">TBBDqTVp9mHfL7GnJRn2UCK9Sx8Ux7cjcp</div>
+                        <button onclick="copyCryptoAddress(this)" 
+                                class="shrink-0 px-3 py-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors flex items-center gap-x-1">
+                            <i class="fas fa-copy"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                    
+                    <p class="text-[10px] text-slate-500 mt-2">After sending, please send the transaction ID/screenshot to admin on Telegram for instant activation.</p>
+                </div>
+                
+                <!-- Bkash / Nagad -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-9 h-9 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-mobile-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Bkash / Nagad Payment</div>
+                            <div class="text-xs text-emerald-400">Popular in Bangladesh</div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-slate-300">For Bkash and Nagad payments, please message or contact the admin directly. We will provide payment number and instructions.</p>
+                    
+                    <a href="https://t.me/BullForgeAcademy07" target="_blank"
+                       class="mt-4 flex items-center justify-center gap-x-2 w-full py-3 bg-emerald-600 hover:bg-emerald-500 transition-colors text-white font-semibold rounded-2xl text-sm">
+                        <i class="fab fa-telegram-plane"></i>
+                        <span>Contact Admin on Telegram</span>
+                    </a>
+                </div>
+                
+                <div class="text-center text-xs text-slate-500 pt-1">
+                    Your access will be activated within minutes after payment confirmation.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" onclick="if (event.target.id === 'loginModal') hideLoginModal()" 
+         class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-slate-900 border border-slate-700 w-full max-w-sm rounded-3xl overflow-hidden">
+            
+            <div class="px-6 pt-7 pb-5">
+                <div class="text-center mb-6">
+                    <div class="mx-auto w-14 h-14 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-4">
+                        <i class="fas fa-user-lock text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">Welcome Back</h3>
+                    <p class="text-slate-400 text-sm">Login to your BullForge Academy account</p>
+                </div>
+                
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-xs font-medium text-slate-400 block mb-1.5">Email Address</label>
+                            <input type="email" id="loginEmail" value="demo@xdarkai.com" required
+                                   class="w-full bg-slate-950 border border-slate-700 focus:border-blue-500 transition-colors rounded-2xl px-4 py-3 text-sm outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="text-xs font-medium text-slate-400 block mb-1.5">Password</label>
+                            <input type="password" id="loginPassword" value="demo123" required
+                                   class="w-full bg-slate-950 border border-slate-700 focus:border-blue-500 transition-colors rounded-2xl px-4 py-3 text-sm outline-none">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="mt-6 w-full py-3.5 gradient-btn text-white font-semibold rounded-2xl flex items-center justify-center gap-x-2 active:scale-[0.985]">
+                        Login to Dashboard
+                    </button>
+                </form>
+                
+                <div class="text-center mt-5">
+                    <p class="text-xs text-slate-400">Don't have an account? 
+                        <button onclick="hideLoginModal(); document.getElementById('products').scrollIntoView({ behavior: 'smooth' })" 
+                                class="text-blue-400 hover:underline font-medium">Buy a package</button>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="bg-slate-950 px-6 py-4 text-center border-t border-slate-800">
+                <button onclick="hideLoginModal()" class="text-sm text-slate-400 hover:text-white">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-x-3 z-[60]">
+        <i class="fas fa-check-circle text-emerald-400"></i>
+        <span id="toastMessage" class="text-sm font-medium"></span>
+    </div>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#3b82f6');
+        }
+        
+        // Show Buy Modal
+        function showBuyModal(packageName, price) {
+            document.getElementById('modalPackageName').innerHTML = packageName;
+            document.getElementById('modalPrice').innerHTML = price;
+            
+            const modal = document.getElementById('buyModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function hideBuyModal() {
+            const modal = document.getElementById('buyModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        // Copy crypto address
+        function copyCryptoAddress(btn) {
+            const addressEl = document.getElementById('cryptoAddress');
+            const address = addressEl.innerText.trim();
+            
+            navigator.clipboard.writeText(address).then(() => {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = `<i class="fas fa-check"></i> <span>Copied!</span>`;
+                btn.style.backgroundColor = '#166534';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.backgroundColor = '';
+                }, 2200);
+            }).catch(() => {
+                // Fallback for older browsers
+                const range = document.createRange();
+                range.selectNode(addressEl);
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                document.execCommand('copy');
+                window.getSelection().removeAllRanges();
+                
+                const originalText = btn.innerHTML;
+                btn.innerHTML = `<i class="fas fa-check"></i> <span>Copied!</span>`;
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 2200);
+            });
+        }
+        
+        // Show Login Modal
+        function showLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function hideLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        // Handle Login (demo)
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = `
+                <span class="flex items-center justify-center gap-x-2">
+                    <i class="fas fa-spinner fa-spin"></i> 
+                    <span>Logging in...</span>
+                </span>
+            `;
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = `
+                    <span class="flex items-center justify-center gap-x-2">
+                        <i class="fas fa-check-circle"></i> 
+                        <span>Login Successful!</span>
+                    </span>
+                `;
+                
+                setTimeout(() => {
+                    hideLoginModal();
+                    
+                    // Show success toast
+                    showToast("Welcome back! You're now logged into BullForge Academy dashboard.");
+                    
+                    // Optional: Show a fake dashboard hint
+                    setTimeout(() => {
+                        const dashboardHint = document.createElement('div');
+                        dashboardHint.className = `fixed bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 border border-slate-700 text-xs px-4 py-2 rounded-2xl flex items-center gap-x-2 shadow-xl z-50`;
+                        dashboardHint.innerHTML = `
+                            <span>🎉 Demo mode active. In real version this would redirect to member dashboard.</span>
+                        `;
+                        document.body.appendChild(dashboardHint);
+                        
+                        setTimeout(() => {
+                            dashboardHint.style.transition = 'all 0.3s ease';
+                            dashboardHint.style.opacity = '0';
+                            setTimeout(() => dashboardHint.remove(), 300);
+                        }, 3800);
+                    }, 2200);
+                    
+                    // Reset button for next time
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 1400);
+            }, 1350);
+        }
+        
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            
+            msgEl.innerText = message;
+            toast.style.transition = 'all 0.3s ease';
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    toast.style.opacity = '1';
+                    toast.classList.remove('flex');
+                    toast.classList.add('hidden');
+                }, 250);
+            }, 4200);
+        }
+        
+        // Keyboard escape for modals
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const buyModal = document.getElementById('buyModal');
+                const loginModal = document.getElementById('loginModal');
+                
+                if (!buyModal.classList.contains('hidden')) {
+                    hideBuyModal();
+                } else if (!loginModal.classList.contains('hidden')) {
+                    hideLoginModal();
+                }
+            }
+            
+            if (e.key === "/" && document.activeElement.tagName === "BODY") {
+                e.preventDefault();
+                document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+        
+        // Initialize everything
+        function init() {
+            initializeTailwind();
+            
+            // Make sure modals are properly hidden on load
+            document.getElementById('buyModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('toast').classList.add('hidden');
+            
+            // Easter egg: Press "?" to show packages
+            document.addEventListener('keypress', function(e) {
+                if (e.key === "?") {
+                    document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+            
+            // Demo note in console
+            console.log('%c[BullForge Academy] Website ready. Replace placeholder address and Telegram link in HTML.', 'color:#64748b');
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
